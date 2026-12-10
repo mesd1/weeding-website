@@ -11,7 +11,7 @@ window.WEDDING_CONFIG = {
   // Optional custom MP3 path or URL (e.g. "./assets/shehnai.mp3").
   // Leave empty ("") to use the built-in traditional Bengali Shehnai & Tanpura synthesizer!
   music: {
-    mp3Url: "",
+    mp3Url: "./assets/music.mp3",
     labelOn: "সাউন্ড অন",
     labelOff: "সাউন্ড অফ"
   },
