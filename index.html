@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>বিশাল ও ঈশিতার শুভ বিবাহ — আমন্ত্রণ পত্র</title>
+  <meta name="description" content="রয়্যাল বেঙ্গল রাজবাড়ি থিমে ইন্টারঅ্যাক্টিভ বাংলা শুভ বিবাহের আমন্ত্রণ পত্র।" />
+  <meta name="theme-color" content="#5a0414" />
+
+  <!-- Bengali Royal Typography: Galada, Tiro Bangla, Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="locked">
+  <!-- Ambient Floating Petals & Golden Dust -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Sound Control Pill -->
+  <button id="soundToggleBtn" class="sound-pill" type="button" aria-label="সঙ্গীত চালু বা বন্ধ করুন">
+    <span class="sound-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="soundToggleLabel">সাউন্ড অন</span>
+  </button>
+
+  <!-- ======================================================================
+       OPENING SEQUENCE: RED VELVET CURTAINS -> ROYAL BENGAL RAJBARI GATE
+       ====================================================================== -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-label="শুভ বিবাহ আমন্ত্রণ পর্দা">
+    <!-- Behind Curtains: Royal Rajbari Gate with Banana Trees, Mangal Ghat & Double Doors -->
+    <div class="rajbari-gate-stage">
+      <div class="gate-scene-wrap">
+        <div class="gate-golden-bloom" aria-hidden="true"></div>
+
+        <!-- Swinging Crimson & Gold Rajbari Double Doors -->
+        <div class="gate-doors-container" aria-hidden="true">
+          <div class="gate-door gate-door-left">
+            <span class="door-knocker"></span>
+          </div>
+          <div class="gate-door gate-door-right">
+            <span class="door-knocker"></span>
+          </div>
+        </div>
+
+        <!-- Sandstone Rajbari Gate Architecture SVG -->
+        <svg class="gate-architecture-svg" viewBox="0 0 420 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sandstoneGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#c98553" />
+              <stop offset="28%" stop-color="#f3c89a" />
+              <stop offset="68%" stop-color="#e3a874" />
+              <stop offset="100%" stop-color="#9e5c31" />
+            </linearGradient>
+            <linearGradient id="goldTrim" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff1bd" />
+              <stop offset="50%" stop-color="#e1b148" />
+              <stop offset="100%" stop-color="#9e6b15" />
+            </linearGradient>
+            <linearGradient id="bananaLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#69b84f" />
+              <stop offset="100%" stop-color="#296426" />
+            </linearGradient>
+            <linearGradient id="potGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8c3214" />
+              <stop offset="45%" stop-color="#de6f3c" />
+              <stop offset="100%" stop-color="#6e220c" />
+            </linearGradient>
+          </defs>
+
+          <!-- Top Arch Pediment & Rajbari Roofline -->
+          <path d="M24 148 L396 148 L382 118 L345 118 Q210 52 75 118 L38 118 Z" fill="url(#sandstoneGrad)" stroke="#fce49c" stroke-width="1.5" />
+          <!-- Roof Mini Domes -->
+          <ellipse cx="64" cy="112" rx="18" ry="12" fill="url(#sandstoneGrad)" stroke="#fce49c" stroke-width="1.2" />
+          <path d="M64 90 L64 100" stroke="#fce49c" stroke-width="2" />
+          <ellipse cx="356" cy="112" rx="18" ry="12" fill="url(#sandstoneGrad)" stroke="#fce49c" stroke-width="1.2" />
+          <path d="M356 90 L356 100" stroke="#fce49c" stroke-width="2" />
+          <path d="M210 56 L210 74" stroke="#fce49c" stroke-width="2.5" />
+          <circle cx="210" cy="54" r="5" fill="#fce49c" />
+
+          <!-- Swagatam Plaque -->
+          <rect x="135" y="138" width="150" height="36" rx="18" fill="#6b081b" stroke="url(#goldTrim)" stroke-width="2" />
+          <text id="gateWelcomeText" x="210" y="162" text-anchor="middle" fill="#fff3c6" font-family="Tiro Bangla, serif" font-size="18" letter-spacing="1">স্বাগতম</text>
+
+          <!-- Left & Right Sandstone Columns -->
+          <rect x="30" y="164" width="54" height="516" fill="url(#sandstoneGrad)" stroke="#f6d88b" stroke-width="1.2" />
+          <rect x="22" y="156" width="70" height="18" rx="4" fill="url(#goldTrim)" />
+          <rect x="20" y="668" width="74" height="22" rx="4" fill="url(#goldTrim)" />
+
+          <rect x="336" y="164" width="54" height="516" fill="url(#sandstoneGrad)" stroke="#f6d88b" stroke-width="1.2" />
+          <rect x="328" y="156" width="70" height="18" rx="4" fill="url(#goldTrim)" />
+          <rect x="326" y="668" width="74" height="22" rx="4" fill="url(#goldTrim)" />
+
+          <!-- Pillar Crimson Medallions -->
+          <circle cx="57" cy="360" r="14" fill="#7c0a1e" stroke="#f6dc8d" stroke-width="1.6" />
+          <text x="57" y="365" text-anchor="middle" fill="#fce49c" font-size="14">✦</text>
+          <circle cx="363" cy="360" r="14" fill="#7c0a1e" stroke="#f6dc8d" stroke-width="1.6" />
+          <text x="363" y="365" text-anchor="middle" fill="#fce49c" font-size="14">✦</text>
+
+          <!-- Inner Archway Frame (Cutout feel around swinging doors) -->
+          <path d="M84 180 L336 180 L336 250 Q210 170 84 250 Z" fill="url(#sandstoneGrad)" stroke="#f6dc8d" stroke-width="1.5" />
+
+          <!-- Marigold Garland & Mango Leaf Toran -->
+          <path d="M78 192 Q144 236 210 198 Q276 236 342 192" fill="none" stroke="#ff9d1c" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 11" />
+          <path d="M78 192 Q144 236 210 198 Q276 236 342 192" fill="none" stroke="#ffd447" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 11" />
+          <path d="M84 186 Q210 218 336 186" fill="none" stroke="#3c8d36" stroke-width="4" stroke-dasharray="8 8" />
+
+          <!-- Left Banana Tree (কলাগাছ) -->
+          <g transform="translate(88, 430)">
+            <rect x="8" y="65" width="12" height="170" rx="4" fill="#4f8f3b" />
+            <path d="M14 75 C-18 42, -32 10, -6 2 C8 16, 14 48, 14 75 Z" fill="url(#bananaLeaf)" />
+            <path d="M14 75 C32 32, 56 16, 54 38 C46 56, 26 70, 14 75 Z" fill="url(#bananaLeaf)" />
+            <path d="M14 96 C-16 82, -28 60, -8 58 C6 66, 12 84, 14 96 Z" fill="#5aa845" />
+            <path d="M14 95 C38 80, 56 76, 46 96 C34 106, 22 104, 14 95 Z" fill="#3a7a2e" />
+          </g>
+
+          <!-- Right Banana Tree (কলাগাছ) -->
+          <g transform="translate(304, 430)">
+            <rect x="8" y="65" width="12" height="170" rx="4" fill="#4f8f3b" />
+            <path d="M14 75 C46 42, 60 10, 34 2 C20 16, 14 48, 14 75 Z" fill="url(#bananaLeaf)" />
+            <path d="M14 75 C-4 32, -28 16, -26 38 C-18 56, 2 70, 14 75 Z" fill="url(#bananaLeaf)" />
+            <path d="M14 96 C44 82, 56 60, 36 58 C22 66, 16 84, 14 96 Z" fill="#5aa845" />
+            <path d="M14 95 C-10 80, -28 76, -18 96 C-6 106, 6 104, 14 95 Z" fill="#3a7a2e" />
+          </g>
+
+          <!-- Left & Right Mangal Ghat (মঙ্গল ঘট) -->
+          <g transform="translate(108, 618)">
+            <ellipse cx="18" cy="40" rx="17" ry="15" fill="url(#potGrad)" stroke="#f6dc8d" stroke-width="1" />
+            <rect x="10" y="21" width="16" height="8" rx="3" fill="#b4431b" />
+            <path d="M18 22 C8 10, 2 14, 10 24 Z" fill="#3a8a32" />
+            <path d="M18 22 C28 10, 34 14, 26 24 Z" fill="#4aa140" />
+            <ellipse cx="18" cy="18" rx="8" ry="10" fill="#7ec243" />
+          </g>
+          <g transform="translate(276, 618)">
+            <ellipse cx="18" cy="40" rx="17" ry="15" fill="url(#potGrad)" stroke="#f6dc8d" stroke-width="1" />
+            <rect x="10" y="21" width="16" height="8" rx="3" fill="#b4431b" />
+            <path d="M18 22 C8 10, 2 14, 10 24 Z" fill="#3a8a32" />
+            <path d="M18 22 C28 10, 34 14, 26 24 Z" fill="#4aa140" />
+            <ellipse cx="18" cy="18" rx="8" ry="10" fill="#7ec243" />
+          </g>
+
+          <!-- Courtyard Floor & White Bengali Alpona -->
+          <rect x="0" y="672" width="420" height="90" fill="#3b030e" />
+          <g transform="translate(210, 712)" fill="none" stroke="rgba(255,244,218,0.82)">
+            <ellipse cx="0" cy="0" rx="108" ry="26" stroke-width="1.6" stroke-dasharray="5 4" />
+            <ellipse cx="0" cy="0" rx="82" ry="19" stroke-width="1.4" />
+            <ellipse cx="0" cy="0" rx="50" ry="11" stroke-width="1.3" stroke-dasharray="3 3" />
+            <ellipse cx="0" cy="0" rx="18" ry="5" fill="rgba(246,220,141,0.55)" stroke="none" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Front Layer: Full-Screen Pleated Red Velvet Curtains -->
+    <div id="curtainLayer" class="curtain-layer">
+      <div class="curtain-rod" aria-hidden="true"></div>
+
+      <div class="curtain-panel curtain-left" aria-hidden="true">
+        <div class="curtain-rings"></div>
+        <div class="curtain-fringe"></div>
+      </div>
+      <div class="curtain-panel curtain-right" aria-hidden="true">
+        <div class="curtain-rings"></div>
+        <div class="curtain-fringe"></div>
+      </div>
+
+      <!-- Centered Gold Alpona Seal & Bengali Prompt -->
+      <div class="curtain-center-cta">
+        <button id="openCurtainBtn" class="alpona-seal-btn" type="button" aria-label="পর্দা খুলুন">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <g class="alpona-outer-ring" fill="none" stroke="#f7dc88" stroke-width="1.7">
+              <circle cx="60" cy="60" r="52" stroke-dasharray="4 4" />
+              <circle cx="60" cy="60" r="45" />
+              <path d="M60 8 L64 18 L56 18 Z M60 112 L64 102 L56 102 Z M8 60 L18 56 L18 64 Z M112 60 L102 56 L102 64 Z" fill="#f7dc88" />
+              <path d="M23 23 L31 28 L28 31 Z M97 97 L89 92 L92 89 Z M97 23 L89 28 L92 31 Z M23 97 L31 92 L28 89 Z" fill="#f7dc88" />
+              <circle cx="60" cy="60" r="35" stroke-opacity="0.65" />
+            </g>
+            <!-- Center Bengali Auspicious Lotus & Swastika Motif -->
+            <circle cx="60" cy="60" r="24" fill="rgba(128,12,34,0.65)" stroke="#f7dc88" stroke-width="1.5" />
+            <path d="M60 44 L60 76 M44 60 L76 60 M60 44 L71 44 M76 60 L76 71 M60 76 L49 76 M44 60 L44 49"
+              fill="none" stroke="#fff2c2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="52" cy="52" r="1.8" fill="#fff2c2" />
+            <circle cx="68" cy="52" r="1.8" fill="#fff2c2" />
+            <circle cx="52" cy="68" r="1.8" fill="#fff2c2" />
+            <circle cx="68" cy="68" r="1.8" fill="#fff2c2" />
+          </svg>
+        </button>
+        <h1 id="curtainPrompt" class="curtain-tap-title">পর্দা সরাতে ছুঁয়ে দিন</h1>
+        <p id="curtainSubtitle" class="curtain-tap-sub">বিশাল ও ঈশিতার শুভ বিবাহ আমন্ত্রণ পত্র</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN INVITATION EXPERIENCE
+       ====================================================================== -->
+  <!-- Persistent Ambient Chandeliers & Frame Corners -->
+  <div class="hanging-chandeliers" aria-hidden="true">
+    <svg class="chandelier-svg chandelier-left" viewBox="0 0 80 120">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#f6dc8d" stroke-width="2" />
+      <path d="M24 38 Q40 20 56 38 Z" fill="#e0b24c" stroke="#fff3c4" stroke-width="1" />
+      <path d="M14 60 Q40 42 66 60 Q40 72 14 60 Z" fill="none" stroke="#f6dc8d" stroke-width="1.6" />
+      <path d="M22 40 L16 60 M58 40 L64 60 M40 32 L40 74" stroke="#f6dc8d" stroke-width="1.2" />
+      <circle cx="16" cy="55" r="3.5" fill="#fff5cc" />
+      <circle cx="40" cy="59" r="4" fill="#fff5cc" />
+      <circle cx="64" cy="55" r="3.5" fill="#fff5cc" />
+      <path d="M24 66 L24 80 M40 70 L40 90 M56 66 L56 80" stroke="#f6dc8d" stroke-width="1" stroke-dasharray="2 2" />
+      <circle cx="24" cy="82" r="2.2" fill="#f6dc8d" />
+      <circle cx="40" cy="92" r="3" fill="#fff2c2" />
+      <circle cx="56" cy="82" r="2.2" fill="#f6dc8d" />
+    </svg>
+
+    <svg class="chandelier-svg chandelier-right" viewBox="0 0 80 120">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#f6dc8d" stroke-width="2" />
+      <path d="M24 38 Q40 20 56 38 Z" fill="#e0b24c" stroke="#fff3c4" stroke-width="1" />
+      <path d="M14 60 Q40 42 66 60 Q40 72 14 60 Z" fill="none" stroke="#f6dc8d" stroke-width="1.6" />
+      <path d="M22 40 L16 60 M58 40 L64 60 M40 32 L40 74" stroke="#f6dc8d" stroke-width="1.2" />
+      <circle cx="16" cy="55" r="3.5" fill="#fff5cc" />
+      <circle cx="40" cy="59" r="4" fill="#fff5cc" />
+      <circle cx="64" cy="55" r="3.5" fill="#fff5cc" />
+      <path d="M24 66 L24 80 M40 70 L40 90 M56 66 L56 80" stroke="#f6dc8d" stroke-width="1" stroke-dasharray="2 2" />
+      <circle cx="24" cy="82" r="2.2" fill="#f6dc8d" />
+      <circle cx="40" cy="92" r="3" fill="#fff2c2" />
+      <circle cx="56" cy="82" r="2.2" fill="#f6dc8d" />
+    </svg>
+  </div>
+
+  <div class="frame-corner-decor" aria-hidden="true">
+    <svg viewBox="0 0 80 80">
+      <path d="M6 74 L6 24 Q10 48 32 58 Q50 66 74 74 Z" fill="none" stroke="#f6dc8d" stroke-width="1.4" opacity="0.65" />
+      <path d="M12 68 Q22 42 52 68 M18 68 Q28 56 42 68" fill="none" stroke="#f6dc8d" stroke-width="1.2" />
+      <circle cx="14" cy="66" r="3" fill="#f6dc8d" />
+    </svg>
+    <svg viewBox="0 0 80 80" style="transform: scaleX(-1);">
+      <path d="M6 74 L6 24 Q10 48 32 58 Q50 66 74 74 Z" fill="none" stroke="#f6dc8d" stroke-width="1.4" opacity="0.65" />
+      <path d="M12 68 Q22 42 52 68 M18 68 Q28 56 42 68" fill="none" stroke="#f6dc8d" stroke-width="1.2" />
+      <circle cx="14" cy="66" r="3" fill="#f6dc8d" />
+    </svg>
+  </div>
+
+  <main id="invitationWrapper" class="invitation-wrapper">
+    <!-- ====================================================================
+         SECTION 1: HERO — GRAND ROYAL BENGAL RAJBARI & INVITATION CARD
+         ==================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="rajbari-skyline-wrap">
+        <!-- Grand Illuminated Rajbari Palace Illustration -->
+        <svg class="rajbari-palace-svg" viewBox="0 0 460 220" aria-hidden="true">
+          <defs>
+            <radialGradient id="palaceGlow" cx="50%" cy="62%" r="46%">
+              <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.72" />
+              <stop offset="55%" stop-color="#d48832" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#4e0412" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="palaceWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff4db" />
+              <stop offset="55%" stop-color="#f2cc95" />
+              <stop offset="100%" stop-color="#ca8c52" />
+            </linearGradient>
+            <linearGradient id="windowGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff8d1" />
+              <stop offset="100%" stop-color="#f0a83a" />
+            </linearGradient>
+          </defs>
+
+          <!-- Radiant Night Halo -->
+          <rect x="0" y="0" width="460" height="220" fill="url(#palaceGlow)" />
+
+          <!-- Twinkling Stars -->
+          <g fill="#fff2c2">
+            <circle class="twinkle-star" cx="52" cy="42" r="2" />
+            <circle class="twinkle-star" cx="118" cy="24" r="1.6" />
+            <circle class="twinkle-star" cx="164" cy="54" r="2.2" />
+            <circle class="twinkle-star" cx="298" cy="34" r="2" />
+            <circle class="twinkle-star" cx="348" cy="56" r="1.8" />
+            <circle class="twinkle-star" cx="408" cy="32" r="2.1" />
+            <circle class="twinkle-star" cx="84" cy="78" r="1.4" />
+            <circle class="twinkle-star" cx="384" cy="82" r="1.5" />
+          </g>
+
+          <!-- Central Rajbari Dome & Kalash -->
+          <line x1="230" y1="28" x2="230" y2="48" stroke="#fce295" stroke-width="2.4" />
+          <circle cx="230" cy="28" r="4" fill="#fff2c4" />
+          <path d="M188 94 C188 54, 272 54, 272 94 Z" fill="url(#palaceWall)" stroke="#e6b24d" stroke-width="1.4" />
+          <rect x="180" y="92" width="100" height="10" rx="2" fill="#e0ad48" />
+
+          <!-- Side Chhatri Turrets -->
+          <path d="M126 114 C126 92, 158 92, 158 114 Z" fill="url(#palaceWall)" stroke="#e6b24d" stroke-width="1" />
+          <line x1="142" y1="84" x2="142" y2="96" stroke="#fce295" stroke-width="1.8" />
+          <path d="M302 114 C302 92, 334 92, 334 114 Z" fill="url(#palaceWall)" stroke="#e6b24d" stroke-width="1" />
+          <line x1="318" y1="84" x2="318" y2="96" stroke="#fce295" stroke-width="1.8" />
+
+          <!-- Upper Central Pavilion -->
+          <rect x="166" y="102" width="128" height="44" fill="url(#palaceWall)" stroke="#d39638" stroke-width="1" />
+          <path d="M214 146 L214 118 Q230 106 246 118 L246 146 Z" fill="url(#windowGlow)" />
+          <path d="M178 146 L178 124 Q188 116 198 124 L198 146 Z" fill="url(#windowGlow)" />
+          <path d="M262 146 L262 124 Q272 116 282 124 L282 146 Z" fill="url(#windowGlow)" />
+
+          <!-- Main Palace Lower Colonnade Facade -->
+          <rect x="44" y="144" width="372" height="70" fill="url(#palaceWall)" stroke="#e0ae48" stroke-width="1.2" />
+          <!-- Parapet Railings -->
+          <rect x="38" y="138" width="384" height="8" rx="2" fill="#e6b650" />
+
+          <!-- Glowing Arched Windows Across Wing -->
+          <g fill="url(#windowGlow)">
+            <path d="M62 214 L62 166 Q74 156 86 166 L86 214 Z" />
+            <path d="M100 214 L100 166 Q112 156 124 166 L124 214 Z" />
+            <path d="M138 214 L138 166 Q150 156 162 166 L162 214 Z" />
+            <path d="M204 214 L204 160 Q230 144 256 160 L256 214 Z" />
+            <path d="M298 214 L298 166 Q310 156 322 166 L322 214 Z" />
+            <path d="M336 214 L336 166 Q348 156 360 166 L360 214 Z" />
+            <path d="M374 214 L374 166 Q386 156 398 166 L398 214 Z" />
+          </g>
+
+          <!-- Festive Fairy Light String Across Balcony -->
+          <path d="M44 148 Q138 164 230 148 Q322 164 416 148" fill="none" stroke="#fff2b2" stroke-width="2" stroke-dasharray="2 7" />
+
+          <!-- Foreground Velvet Fade -->
+          <rect x="0" y="204" width="460" height="18" fill="#550413" opacity="0.72" />
+        </svg>
+      </div>
+
+      <!-- Arched Velvet Royal Invitation Card -->
+      <div class="hero-card reveal-on-scroll">
+        <div class="hero-crest" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34">
+            <circle cx="24" cy="24" r="19" fill="none" stroke="#f7dc88" stroke-width="1.4" stroke-dasharray="3 2" />
+            <path d="M24 13 C28 19, 28 24, 24 29 C20 24, 20 19, 24 13 Z" fill="#f7dc88" />
+            <path d="M15 24 C19 20, 22 22, 24 27 C19 28, 16 27, 15 24 Z" fill="#e0b24c" />
+            <path d="M33 24 C29 20, 26 22, 24 27 C29 28, 32 27, 33 24 Z" fill="#e0b24c" />
+            <circle cx="24" cy="34" r="2.2" fill="#fff2c2" />
+          </svg>
+        </div>
+
+        <p id="blessingText" class="blessing-text">শ্রী শ্রী প্রজাপতয়ে নমঃ</p>
+        <p id="inviteTopLine" class="invite-top-line">সাদর সপরিবারে নিমন্ত্রণ</p>
+
+        <h2 id="groomName" class="couple-name">বিশাল দত্ত</h2>
+        <p id="groomParents" class="parentage-text">শ্রী রামচন্দ্র দত্ত ও শ্রীমতী মিনতি দত্তের জ্যেষ্ঠ পুত্র</p>
+
+        <div class="couple-ampersand">✦ ও ✦</div>
+
+        <h2 id="brideName" class="couple-name">ঈশিতা রায়</h2>
+        <p id="brideParents" class="parentage-text">শ্রী সুভাষ রায় ও শ্রীমতী রিনা রায়ের একমাত্র কন্যা</p>
+
+        <p id="inviteMessage" class="invite-body-copy">
+          পরম করুণাময় ঈশ্বরের অশেষ কৃপায় ও গুরুজনদের আশীর্বাদে আগামী ১১ নভেম্বর ২০২৭ শুভ বিবাহের পবিত্র লগ্নে
+        </p>
+
+        <div id="weddingTitleBadge" class="shubho-bibaho-badge">শুভ বিবাহ</div>
+
+        <div>
+          <a href="#shubhodrishti" class="scroll-down-cue" aria-label="নিচে স্ক্রল করুন">
+            <span>নিচে দেখুন</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: INTERACTIVE SHUBHODRISHTI (শুভদৃষ্টি) ANIMATED MANDAP
+         ==================================================================== -->
+    <section class="section-block reveal-on-scroll" id="shubhodrishti">
+      <p class="section-eyebrow">চিরন্তন মিলন</p>
+      <h2 class="section-heading">শুভদৃষ্টি</h2>
+      <div class="gold-divider"><span>✦</span></div>
+
+      <div class="mandap-card">
+        <div id="shubhodrishtiStage" class="shubhodrishti-stage" role="button" tabindex="0" aria-label="কনেকে ছুঁয়ে শুভদৃষ্টির পান পাতা সরান">
+          <div class="bride-tap-ring" aria-hidden="true"></div>
+          <div id="heartsBurstLayer" class="hearts-burst-layer" aria-hidden="true"></div>
+
+          <!-- Custom Animated Bengali Groom & Bride SVG -->
+          <svg class="shubhodrishti-svg" viewBox="0 0 380 340">
+            <defs>
+              <radialGradient id="mandapAura" cx="50%" cy="55%" r="48%">
+                <stop offset="0%" stop-color="#ffb85c" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#4e0412" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="banarasiRed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#df1b38" />
+                <stop offset="100%" stop-color="#96091e" />
+              </linearGradient>
+              <linearGradient id="paanGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5cc94c" />
+                <stop offset="100%" stop-color="#1f7a24" />
+              </linearGradient>
+              <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7c8a6" />
+                <stop offset="100%" stop-color="#e3a780" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Golden Glow -->
+            <rect x="0" y="0" width="380" height="340" fill="url(#mandapAura)" />
+
+            <!-- Mandap Gold Arch Frame -->
+            <rect x="14" y="14" width="352" height="312" rx="14" fill="none" stroke="#f4d177" stroke-width="1.6" stroke-opacity="0.7" />
+            <path d="M26 308 L26 42 L354 42 L354 308" fill="none" stroke="#e0b24c" stroke-width="2.5" />
+
+            <!-- Hanging Marigold Garlands & Fairy Lights -->
+            <path d="M26 44 Q108 86 190 50 Q272 86 354 44" fill="none" stroke="#ff9914" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 10" />
+            <path d="M26 44 Q108 86 190 50 Q272 86 354 44" fill="none" stroke="#ffda55" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10" />
+            <g fill="#fff6c4">
+              <circle cx="52" cy="58" r="2.8" />
+              <circle cx="110" cy="68" r="2.8" />
+              <circle cx="190" cy="52" r="3" />
+              <circle cx="270" cy="68" r="2.8" />
+              <circle cx="328" cy="58" r="2.8" />
+            </g>
+
+            <!-- Corner Banana Leaves & Mangal Ghat -->
+            <g transform="translate(22, 232)">
+              <path d="M12 62 C-4 32, -8 8, 8 4 C16 20, 16 44, 12 62 Z" fill="#46993d" />
+              <ellipse cx="18" cy="68" rx="13" ry="11" fill="#c95023" stroke="#f4d177" stroke-width="1" />
+              <ellipse cx="18" cy="52" rx="6" ry="7.5" fill="#7ec243" />
+            </g>
+            <g transform="translate(324, 232)">
+              <path d="M22 62 C38 32, 42 8, 26 4 C18 20, 18 44, 22 62 Z" fill="#46993d" />
+              <ellipse cx="16" cy="68" rx="13" ry="11" fill="#c95023" stroke="#f4d177" stroke-width="1" />
+              <ellipse cx="16" cy="52" rx="6" ry="7.5" fill="#7ec243" />
+            </g>
+
+            <!-- Stage Floor Platform -->
+            <ellipse cx="190" cy="306" rx="132" ry="13" fill="#3a020c" stroke="#f4d177" stroke-width="1" stroke-opacity="0.55" />
+
+            <!-- ================= BENGALI GROOM (বর) ================= -->
+            <g class="groom-body-group">
+              <!-- Cream Dhuti & Punjabi -->
+              <path d="M90 198 C90 184, 154 184, 154 198 L160 298 L84 298 Z" fill="#fff7e8" stroke="#e4c58a" stroke-width="1.3" />
+              <!-- Pleats & Gold Border -->
+              <line x1="122" y1="226" x2="122" y2="298" stroke="#e5c896" stroke-width="1.2" />
+              <rect x="84" y="290" width="76" height="8" fill="#d92638" />
+              <line x1="84" y1="292" x2="160" y2="292" stroke="#f6dc8d" stroke-width="1.3" />
+
+              <!-- Red Silk Jor (জোড়) Sash Across Chest -->
+              <path d="M96 190 L114 190 L156 266 L156 286 L96 206 Z" fill="#c8102e" stroke="#f6dc8d" stroke-width="1.2" />
+
+              <!-- Groom Neck & Collar -->
+              <rect x="114" y="176" width="16" height="14" rx="4" fill="url(#skinTone)" />
+              <path d="M108 188 Q122 198 136 188" fill="none" stroke="#e0b24c" stroke-width="2.5" />
+
+              <!-- Groom Floral Mala -->
+              <path d="M102 194 Q122 230 142 194" fill="none" stroke="#fff2d6" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 4" />
+              <circle cx="122" cy="212" r="4.5" fill="#e62b45" />
+
+              <!-- Groom Face -->
+              <ellipse cx="122" cy="154" rx="23" ry="26" fill="url(#skinTone)" />
+              <!-- Ears -->
+              <circle cx="99" cy="155" r="4.5" fill="#e9b28d" />
+              <circle cx="145" cy="155" r="4.5" fill="#e9b28d" />
+              <!-- Hair -->
+              <path d="M99 148 C100 130, 144 130, 145 148 C136 140, 108 140, 99 148 Z" fill="#231214" />
+              <!-- Chandan Tika -->
+              <ellipse cx="122" cy="142" rx="2.2" ry="3.8" fill="#d91a32" />
+              <circle cx="115" cy="142" r="1.2" fill="#fff7e6" />
+              <circle cx="129" cy="142" r="1.2" fill="#fff7e6" />
+              <!-- Eyes (with Blink) -->
+              <g class="char-eyes">
+                <circle cx="113" cy="153" r="2.7" fill="#241214" />
+                <circle cx="131" cy="153" r="2.7" fill="#241214" />
+                <circle cx="114" cy="152" r="0.9" fill="#ffffff" />
+                <circle cx="132" cy="152" r="0.9" fill="#ffffff" />
+              </g>
+              <!-- Cute Blush & Warm Smile -->
+              <ellipse cx="107" cy="160" rx="4" ry="2.2" fill="#ee7a7a" opacity="0.45" />
+              <ellipse cx="137" cy="160" rx="4" ry="2.2" fill="#ee7a7a" opacity="0.45" />
+              <path d="M115 164 Q122 170 129 164" fill="none" stroke="#6c1c24" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Traditional White Bengali Topor (টোপর) -->
+              <path d="M98 138 L146 138 L138 118 L129 94 L122 66 L115 94 L106 118 Z" fill="#fffdf7" stroke="#e4c686" stroke-width="1.5" />
+              <path d="M102 132 Q122 126 142 132 M109 116 Q122 112 135 116" fill="none" stroke="#e0b24c" stroke-width="1.4" />
+              <circle cx="122" cy="64" r="3.5" fill="#f6dc8d" />
+              <!-- Hanging Topor Kadam Tassels -->
+              <line x1="99" y1="138" x2="96" y2="147" stroke="#e4c686" stroke-width="1.2" />
+              <circle cx="96" cy="149" r="3.2" fill="#fffdf7" />
+              <line x1="145" y1="138" x2="148" y2="147" stroke="#e4c686" stroke-width="1.2" />
+              <circle cx="148" cy="149" r="3.2" fill="#fffdf7" />
+            </g>
+
+            <!-- ================= BENGALI BRIDE (কনে) ================= -->
+            <g class="bride-body-group">
+              <!-- Red Banarasi Veil Behind Head -->
+              <path d="M222 136 C214 172, 214 224, 224 270 L290 270 C300 224, 300 172, 290 136 Z" fill="#a80a22" stroke="#f4d177" stroke-width="1.3" />
+
+              <!-- Red Banarasi Saree Body -->
+              <path d="M228 196 C230 184, 282 184, 284 196 L296 298 L216 298 Z" fill="url(#banarasiRed)" stroke="#f6dc8d" stroke-width="1.4" />
+              <!-- Gold Zari Diagonal Pallu & Hem -->
+              <path d="M232 194 L284 248 L280 264 L224 206 Z" fill="none" stroke="#f6dc8d" stroke-width="2" />
+              <rect x="216" y="286" width="80" height="12" fill="#d49e32" />
+              <line x1="216" y1="292" x2="296" y2="292" stroke="#80081c" stroke-width="1.5" stroke-dasharray="4 4" />
+              <!-- Gold Zari Polka Motifs -->
+              <g fill="#f6dc8d" opacity="0.85">
+                <circle cx="242" cy="242" r="2" />
+                <circle cx="260" cy="252" r="2" />
+                <circle cx="248" cy="268" r="2" />
+                <circle cx="272" cy="272" r="2" />
+                <circle cx="234" cy="272" r="2" />
+              </g>
+
+              <!-- Gold Bridal Necklaces (Choker & Sitahar) -->
+              <path d="M244 188 Q256 196 268 188" fill="none" stroke="#fae297" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M238 192 Q256 216 274 192" fill="none" stroke="#f4c95d" stroke-width="2.4" stroke-dasharray="3 2" />
+              <circle cx="256" cy="206" r="3.2" fill="#fff2c2" />
+
+              <!-- Bride Neck & Face -->
+              <rect x="249" y="176" width="14" height="14" rx="4" fill="url(#skinTone)" />
+              <!-- Dark Hair Bun & Parting -->
+              <ellipse cx="256" cy="148" rx="25" ry="26" fill="#1e0f12" />
+              <ellipse cx="256" cy="156" rx="22" ry="24" fill="url(#skinTone)" />
+              <path d="M234 150 C238 134, 274 134, 278 150 C270 141, 242 141, 234 150 Z" fill="#1e0f12" />
+
+              <!-- Gold Jhumka Earrings -->
+              <circle cx="233" cy="161" r="3.5" fill="#f6dc8d" />
+              <circle cx="279" cy="161" r="3.5" fill="#f6dc8d" />
+
+              <!-- Red Bindi & Traditional Bengali White Chandan (কলকা) -->
+              <circle cx="256" cy="145" r="3.4" fill="#d9112b" />
+              <g fill="#fff8eb">
+                <circle cx="248" cy="142" r="1.2" />
+                <circle cx="243" cy="144" r="1.2" />
+                <circle cx="264" cy="142" r="1.2" />
+                <circle cx="269" cy="144" r="1.2" />
+              </g>
+
+              <!-- Bride Eyes (with Blink) -->
+              <g class="char-eyes">
+                <circle cx="247" cy="155" r="2.7" fill="#241214" />
+                <circle cx="265" cy="155" r="2.7" fill="#241214" />
+                <circle cx="248" cy="154" r="0.9" fill="#ffffff" />
+                <circle cx="266" cy="154" r="0.9" fill="#ffffff" />
+              </g>
+
+              <!-- Bride Shy Blush & Smile -->
+              <ellipse class="bride-blush" cx="241" cy="162" rx="4.5" ry="2.5" fill="#f26b7a" />
+              <ellipse class="bride-blush" cx="271" cy="162" rx="4.5" ry="2.5" fill="#f26b7a" />
+              <path d="M250 166 Q256 171 262 166" fill="none" stroke="#991428" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Traditional Bengali Bridal Mukut (মুকুট) -->
+              <path d="M232 138 Q256 112 280 138 Q256 128 232 138 Z" fill="#fffdf7" stroke="#e4c686" stroke-width="1.5" />
+              <path d="M244 128 L256 106 L268 128 Z" fill="#fffdf7" stroke="#e0b24c" stroke-width="1.4" />
+              <circle cx="256" cy="122" r="3" fill="#d91b34" />
+              <circle cx="256" cy="105" r="2.6" fill="#f6dc8d" />
+
+              <!-- Interactive Left & Right Green Paan Leaves (পান পাতা) -->
+              <g class="paan-leaf-left">
+                <path d="M222 198 C202 184, 198 156, 222 148 C240 156, 238 184, 222 198 Z" fill="url(#paanGrad)" stroke="#a3e675" stroke-width="1.2" />
+                <path d="M222 198 L222 154 M222 180 L212 172 M222 170 L231 163" stroke="#b9f291" stroke-width="1" fill="none" opacity="0.75" />
+                <!-- Cute Hand + Sankha-Pola -->
+                <circle cx="222" cy="200" r="6" fill="url(#skinTone)" />
+                <path d="M217 204 L227 204" stroke="#ffffff" stroke-width="2.5" />
+                <path d="M217 207 L227 207" stroke="#d9112b" stroke-width="2.2" />
+              </g>
+
+              <g class="paan-leaf-right">
+                <path d="M290 198 C272 184, 270 156, 290 148 C312 156, 308 184, 290 198 Z" fill="url(#paanGrad)" stroke="#a3e675" stroke-width="1.2" />
+                <path d="M290 198 L290 154 M290 180 L299 172 M290 170 L281 163" stroke="#b9f291" stroke-width="1" fill="none" opacity="0.75" />
+                <!-- Cute Hand + Sankha-Pola -->
+                <circle cx="290" cy="200" r="6" fill="url(#skinTone)" />
+                <path d="M285 204 L295 204" stroke="#ffffff" stroke-width="2.5" />
+                <path d="M285 207 L295 207" stroke="#d9112b" stroke-width="2.2" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="shubhodrishti-footer">
+          <h3 id="shubhoPairNames" class="shubhodrishti-names">বিশাল ও ঈশিতা</h3>
+          <p class="shubhodrishti-caption">পান পাতার আড়ালে প্রথম লাজুক চাহনি</p>
+          <button id="togglePaanBtn" class="tap-bride-pill" type="button">
+            <span>✨</span>
+            <span id="paanBtnLabel">কনেকে ছুঁয়ে পান পাতা ধরান</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: INTERACTIVE UNROLLING SCROLL — WEDDING DATE & COUNTDOWN
+         ==================================================================== -->
+    <section class="section-block reveal-on-scroll" id="weddingDate">
+      <p class="section-eyebrow">চিরস্থায়ী বন্ধনের দিন</p>
+      <h2 class="section-heading">শুভ বিবাহের দিন</h2>
+      <div class="gold-divider"><span>✦</span></div>
+
+      <div id="weddingScroll" class="scroll-container" role="button" tabindex="0" aria-expanded="false" aria-label="বিয়ের তারিখ দেখতে স্ক্রল খুলুন">
+        <div class="scroll-rod" aria-hidden="true"></div>
+
+        <div class="scroll-parchment">
+          <div class="scroll-inner-border">
+            <!-- Golden Ganesha Emblem SVG -->
+            <svg class="scroll-ganesha-svg" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" fill="none" stroke="#c8922c" stroke-width="1.4" stroke-dasharray="3 2" />
+              <path d="M24 22 C24 14, 40 14, 40 22 C44 24, 45 31, 40 34 C40 42, 34 45, 29 45 C25 45, 23 42, 26 39" fill="none" stroke="#9b1a29" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M22 26 C16 24, 15 33, 21 35 M42 26 C48 24, 49 33, 43 35" fill="none" stroke="#c8922c" stroke-width="2" stroke-linecap="round" />
+              <circle cx="32" cy="18" r="2.2" fill="#c8922c" />
+            </svg>
+            <p id="scrollBlessing" class="scroll-blessing">শ্রী শ্রী প্রজাপতয়ে নমঃ</p>
+            <p id="scrollDay" class="scroll-day">বৃহস্পতিবার</p>
+            <div id="scrollDateNum" class="scroll-big-date">১১</div>
+            <p id="scrollMonthYear" class="scroll-month-year">নভেম্বর ২০২৭</p>
+            <div class="scroll-divider-line"></div>
+            <p id="scrollLagna" class="scroll-lagna">শুভ লগ্ন: সন্ধ্যা ৭:৩০</p>
+            <p id="scrollVenueShort" class="scroll-venue-short">সিটি সেন্টার, মাটিগাড়া, শিলিগুড়ি</p>
+          </div>
+        </div>
+
+        <div class="scroll-rod" aria-hidden="true"></div>
+
+        <div class="scroll-tassel-wrap">
+          <svg class="scroll-tassel" viewBox="0 0 36 80" aria-hidden="true">
+            <line x1="18" y1="0" x2="18" y2="18" stroke="#f6dc8d" stroke-width="2.5" />
+            <circle cx="18" cy="22" r="5" fill="#e0b24c" stroke="#fff2c2" stroke-width="1.2" />
+            <path d="M12 27 L24 27 L29 74 L7 74 Z" fill="#b90f2b" stroke="#f6dc8d" stroke-width="1" />
+            <line x1="15" y1="28" x2="12" y2="73" stroke="#f6dc8d" stroke-width="0.9" opacity="0.65" />
+            <line x1="18" y1="28" x2="18" y2="73" stroke="#f6dc8d" stroke-width="0.9" opacity="0.65" />
+            <line x1="21" y1="28" x2="24" y2="73" stroke="#f6dc8d" stroke-width="0.9" opacity="0.65" />
+          </svg>
+          <span class="scroll-hint">👆 খুলতে এখানে ছুঁয়ে দিন</span>
+        </div>
+      </div>
+
+      <!-- Live Bengali Countdown -->
+      <div class="countdown-strip" aria-live="polite">
+        <div class="cd-item">
+          <span id="cdDays" class="cd-value">০০০</span>
+          <span class="cd-label">দিন</span>
+        </div>
+        <span class="cd-sep">•</span>
+        <div class="cd-item">
+          <span id="cdHours" class="cd-value">০০</span>
+          <span class="cd-label">ঘণ্টা</span>
+        </div>
+        <span class="cd-sep">•</span>
+        <div class="cd-item">
+          <span id="cdMins" class="cd-value">০০</span>
+          <span class="cd-label">মিনিট</span>
+        </div>
+        <span class="cd-sep">•</span>
+        <div class="cd-item">
+          <span id="cdSecs" class="cd-value">০০</span>
+          <span class="cd-label">সেকেন্ড</span>
+        </div>
+      </div>
+
+      <button id="saveCalendarBtn" class="btn-gold" type="button">
+        <span>📅</span>
+        <span>ক্যালেন্ডারে সেভ করুন</span>
+      </button>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: WEDDING EVENTS CAROUSEL (বিবাহ অনুষ্ঠানসূচি)
+         ==================================================================== -->
+    <section class="section-block reveal-on-scroll" id="events">
+      <p class="section-eyebrow">আনন্দমুখর সব আয়োজন</p>
+      <h2 class="section-heading">বিবাহ অনুষ্ঠানসূচি</h2>
+      <div class="gold-divider"><span>✦</span></div>
+
+      <div id="eventsCarouselStage" class="carousel-stage" aria-roledescription="carousel" aria-label="বিবাহ অনুষ্ঠানসূচি">
+        <!-- Event cards rendered dynamically by app.js -->
+      </div>
+
+      <div class="carousel-controls">
+        <button id="eventsPrevBtn" class="carousel-nav-btn" type="button" aria-label="পূর্ববর্তী অনুষ্ঠান">‹</button>
+        <div id="eventsDots" class="carousel-dots" role="tablist"></div>
+        <button id="eventsNextBtn" class="carousel-nav-btn" type="button" aria-label="পরবর্তী অনুষ্ঠান">›</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: OUR STORY ARCHED PHOTO GALLERY (আমাদের গল্প)
+         ==================================================================== -->
+    <section class="section-block reveal-on-scroll" id="story">
+      <p class="section-eyebrow">প্রথম দেখা থেকে চিরকাল</p>
+      <h2 class="section-heading">আমাদের গল্প</h2>
+      <div class="gold-divider"><span>✦</span></div>
+
+      <div id="storyCarouselStage" class="story-stage" aria-roledescription="carousel" aria-label="আমাদের গল্প ছবির গ্যালারি">
+        <!-- Story arch slides rendered dynamically by app.js -->
+      </div>
+
+      <p id="storyCaption" class="story-caption-bar"></p>
+
+      <div class="carousel-controls">
+        <button id="storyPrevBtn" class="carousel-nav-btn" type="button" aria-label="আগের ছবি">‹</button>
+        <div id="storyDots" class="carousel-dots" role="tablist"></div>
+        <button id="storyNextBtn" class="carousel-nav-btn" type="button" aria-label="পরের ছবি">›</button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: RECEPTION HIGHLIGHT CARD (বৌভাত ও প্রীতিভোজ)
+         ==================================================================== -->
+    <section class="section-block reveal-on-scroll" id="reception">
+      <div class="reception-card">
+        <svg class="reception-chandelier" viewBox="0 0 180 96" aria-hidden="true">
+          <defs>
+            <radialGradient id="chandGlow" cx="50%" cy="62%" r="50%">
+              <stop offset="0%" stop-color="#ffe799" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#ffe799" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="90" cy="56" rx="78" ry="34" fill="url(#chandGlow)" />
+          <line x1="90" y1="0" x2="90" y2="26" stroke="#f6dc8d" stroke-width="2.5" />
+          <path d="M62 34 Q90 18 118 34 Z" fill="#e0b24c" stroke="#fff3c4" stroke-width="1.2" />
+          <path d="M24 54 Q90 32 156 54 Q90 68 24 54 Z" fill="none" stroke="#f6dc8d" stroke-width="2" />
+          <g fill="#fff8d6">
+            <circle cx="34" cy="49" r="3.5" />
+            <circle cx="62" cy="45" r="4" />
+            <circle cx="90" cy="44" r="4.5" />
+            <circle cx="118" cy="45" r="4" />
+            <circle cx="146" cy="49" r="3.5" />
+          </g>
+          <path d="M44 58 L44 74 M68 62 L68 80 M90 64 L90 86 M112 62 L112 80 M136 58 L136 74" stroke="#f6dc8d" stroke-width="1.1" stroke-dasharray="2 2" />
+          <circle cx="90" cy="88" r="3.5" fill="#fff2c2" />
+        </svg>
+
+        <p id="recEyebrow" class="section-eyebrow">ভালোবাসার আনন্দ আসর</p>
+        <h2 id="recTitle" class="section-heading">বৌভাত ও প্রীতিভোজ</h2>
+        <div class="gold-divider"><span>✦</span></div>
+
+        <div class="reception-details">
+          <p id="recDate" class="reception-date">শনিবার, ১৩ নভেম্বর ২০২৭</p>
+          <p id="recTime">সন্ধ্যা ৭:০০ থেকে</p>
+          <p id="recPlace">রয়্যাল ব্যাঙ্কোয়েট, মাটিগাড়া, শিলিগুড়ি</p>
+        </div>
+
+        <div class="dress-code-pill">
+          <span class="dress-dot" style="background: #f4c95d;"></span>
+          <span id="recDressCode">জমকালো ঐতিহ্যবাহী পোশাক</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7: ILLUSTRATED VENUE MAP & DIRECTIONS (বিবাহস্থল ও পথনির্দেশ)
+         ==================================================================== -->
+    <section class="section-block reveal-on-scroll" id="venue">
+      <p class="section-eyebrow">বিবাহস্থলের ঠিকানা</p>
+      <h2 class="section-heading">বিবাহস্থল ও পথনির্দেশ</h2>
+      <div class="gold-divider"><span>✦</span></div>
+
+      <div class="map-card">
+        <svg class="illustrated-map-svg" viewBox="0 0 400 220" aria-label="বিবাহস্থলের মানচিত্র">
+          <!-- Warm Rose-Parchment Map Background -->
+          <rect width="400" height="220" fill="#f7e3d4" />
+
+          <!-- Subtle City Blocks -->
+          <g fill="#efd1be">
+            <rect x="18" y="18" width="94" height="58" rx="6" />
+            <rect x="132" y="14" width="112" height="56" rx="6" />
+            <rect x="266" y="18" width="114" height="62" rx="6" />
+            <rect x="24" y="98" width="84" height="72" rx="6" />
+            <rect x="132" y="102" width="116" height="66" rx="6" />
+            <rect x="272" y="128" width="106" height="72" rx="6" />
+          </g>
+
+          <!-- Main Roads -->
+          <g fill="none" stroke="#ffffff" stroke-linecap="round">
+            <path d="M0 86 L400 86" stroke-width="14" />
+            <path d="M120 0 L120 220" stroke-width="12" />
+            <path d="M258 0 L258 220" stroke-width="10" />
+            <path d="M0 184 L400 184" stroke-width="11" />
+          </g>
+
+          <!-- Animated Dashed Crimson Route Path -->
+          <path
+            class="map-route-path"
+            d="M66 184 L120 184 L120 86 L258 86 L258 108 L294 108"
+            fill="none"
+            stroke="#8f0d24"
+            stroke-width="3.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+          <!-- Start Landmark Dot -->
+          <circle cx="66" cy="184" r="6" fill="#8f0d24" stroke="#ffffff" stroke-width="2" />
+          <text id="mapStartLabel" x="66" y="206" text-anchor="middle" fill="#6b0a1b" font-family="Hind Siliguri, sans-serif" font-size="11" font-weight="600">দার্জিলিং মোড়</text>
+
+          <!-- Mid & Area Labels -->
+          <text id="mapMidLabel" x="186" y="54" text-anchor="middle" fill="#8c5442" font-family="Hind Siliguri, sans-serif" font-size="11" font-weight="500">মাটিগাড়া</text>
+          <text id="mapAreaLabel" x="190" y="138" text-anchor="middle" fill="#7d2b2b" font-family="Hind Siliguri, sans-serif" font-size="12" font-weight="600">সিটি সেন্টার</text>
+          <text id="mapExtraLabel" x="324" y="168" text-anchor="middle" fill="#8c5442" font-family="Hind Siliguri, sans-serif" font-size="10.5">উত্তরায়ণ</text>
+
+          <!-- Pulsing Venue Pavilion Pin -->
+          <circle class="venue-pin-pulse" cx="294" cy="104" r="18" fill="rgba(143, 13, 36, 0.28)" />
+          <g transform="translate(274, 72)">
+            <rect x="4" y="14" width="32" height="22" rx="4" fill="#7a091d" stroke="#f6dc8d" stroke-width="1.8" />
+            <path d="M2 16 L20 2 L38 16 Z" fill="#d99f32" stroke="#fff2c2" stroke-width="1.2" />
+            <path d="M14 36 L14 23 Q20 18 26 23 L26 36 Z" fill="#ffdf88" />
+          </g>
+        </svg>
+      </div>
+
+      <h3 id="venueName" class="venue-title">সিটি সেন্টার রাজবাড়ি হল</h3>
+      <p id="venueAddress" class="venue-address">মাটিগাড়া, শিলিগুড়ি, পশ্চিমবঙ্গ ৭৩৪০১০</p>
+
+      <div class="venue-actions">
+        <a id="googleMapsBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold">
+          <span>📍</span>
+          <span>পথনির্দেশ</span>
+        </a>
+        <button id="copyAddressBtn" class="btn-outline-gold" type="button">
+          <span>📋</span>
+          <span>ঠিকানা কপি করুন</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 8: CLOSING FOOTER & RAJBARI SILHOUETTE
+         ==================================================================== -->
+    <footer class="closing-section reveal-on-scroll">
+      <p id="closingMessage" class="closing-message">
+        আপনার সপরিবার ও সবান্ধব উপস্থিতি আমাদের আনন্দকে পূর্ণতা দেবে।
+      </p>
+      <p id="closingWithLove" class="closing-with-love">ভালোবাসাসহ</p>
+      <p id="closingFamilies" class="closing-families">দত্ত ও রায় পরিবার</p>
+
+      <button id="replayCurtainBtn" class="replay-curtain-btn" type="button">
+        ✦ পুনরায় রাজবাড়ি পর্দা দেখুন
+      </button>
+
+      <!-- Bottom Royal Bengal Rajbari & Festive Procession Silhouette -->
+      <svg class="footer-silhouette-svg" viewBox="0 0 460 116" aria-hidden="true">
+        <defs>
+          <linearGradient id="footerPalace" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6d687" />
+            <stop offset="100%" stop-color="#c98d34" />
+          </linearGradient>
+        </defs>
+
+        <!-- Stars & Crescent Sparkles -->
+        <g fill="#fff2c2" opacity="0.85">
+          <circle cx="88" cy="24" r="1.6" />
+          <circle cx="152" cy="14" r="2" />
+          <circle cx="310" cy="18" r="1.8" />
+          <circle cx="378" cy="26" r="1.6" />
+        </g>
+
+        <!-- Central Mini Rajbari Palace -->
+        <path d="M196 58 C196 32, 264 32, 264 58 Z" fill="url(#footerPalace)" />
+        <line x1="230" y1="18" x2="230" y2="34" stroke="#fff2c2" stroke-width="2" />
+        <circle cx="230" cy="18" r="3" fill="#fff2c2" />
+        <rect x="148" y="58" width="164" height="58" fill="url(#footerPalace)" />
+        <path d="M214 116 L214 74 Q230 62 246 74 L246 116 Z" fill="#5a0414" />
+        <path d="M168 116 L168 82 Q178 74 188 82 L188 116 Z" fill="#5a0414" />
+        <path d="M272 116 L272 82 Q282 74 292 82 L292 116 Z" fill="#5a0414" />
+
+        <!-- Left Royal Decorated Elephant -->
+        <g transform="translate(28, 56)" fill="#fce09c">
+          <ellipse cx="44" cy="30" rx="26" ry="18" />
+          <circle cx="66" cy="22" r="13" />
+          <path d="M76 22 C86 24, 88 38, 82 46 C78 48, 76 42, 78 36" fill="none" stroke="#fce09c" stroke-width="5" stroke-linecap="round" />
+          <rect x="24" y="42" width="9" height="18" rx="3" />
+          <rect x="38" y="42" width="9" height="18" rx="3" />
+          <rect x="52" y="42" width="9" height="18" rx="3" />
+          <path d="M28 16 L58 16 L54 28 L32 28 Z" fill="#b3122d" stroke="#fff2c2" stroke-width="1" />
+        </g>
+
+        <!-- Right Royal Decorated Elephant (Mirrored) -->
+        <g transform="translate(432, 56) scale(-1, 1)" fill="#fce09c">
+          <ellipse cx="44" cy="30" rx="26" ry="18" />
+          <circle cx="66" cy="22" r="13" />
+          <path d="M76 22 C86 24, 88 38, 82 46 C78 48, 76 42, 78 36" fill="none" stroke="#fce09c" stroke-width="5" stroke-linecap="round" />
+          <rect x="24" y="42" width="9" height="18" rx="3" />
+          <rect x="38" y="42" width="9" height="18" rx="3" />
+          <rect x="52" y="42" width="9" height="18" rx="3" />
+          <path d="M28 16 L58 16 L54 28 L32 28 Z" fill="#b3122d" stroke="#fff2c2" stroke-width="1" />
+        </g>
+
+        <!-- Ground Border -->
+        <rect x="0" y="110" width="460" height="6" fill="#e0b24c" />
+      </svg>
+    </footer>
+  </main>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

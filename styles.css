@@ -1,0 +1,1782 @@
+/* ==========================================================================
+   Royal Bengal Rajbari on Red Velvet — Interactive Bengali Wedding Invitation
+   ========================================================================== */
+
+:root {
+  --velvet-deepest: #38020c;
+  --velvet-dark: #520413;
+  --velvet-mid: #6e081b;
+  --velvet-bright: #900d25;
+  --velvet-glow: #b21531;
+
+  --gold-pale: #fff4d1;
+  --gold-light: #f6dc8d;
+  --gold: #e0b24c;
+  --gold-deep: #b88424;
+  --gold-dark: #7a5210;
+
+  --cream: #fff9ef;
+  --parchment: #f8eedc;
+  --parchment-edge: #e9d4b0;
+  --ink-crimson: #6c0819;
+  --ink-dark: #3e1118;
+
+  --font-script: "Galada", cursive;
+  --font-heading: "Tiro Bangla", serif;
+  --font-body: "Hind Siliguri", sans-serif;
+
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--gold-pale);
+  background:
+    radial-gradient(circle at 50% 0%, #860d23 0%, #580515 48%, #34020b 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Subtle velvet fabric grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.14;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 224, 150, 0.04) 0px,
+      rgba(0, 0, 0, 0.08) 2px,
+      transparent 4px,
+      transparent 10px
+    ),
+    radial-gradient(circle at 20% 25%, rgba(255, 180, 120, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(255, 180, 120, 0.1), transparent 45%);
+}
+
+/* ==========================================================================
+   Floating Ambient Petals Canvas
+   ========================================================================== */
+#petal-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* ==========================================================================
+   Floating Top Sound Pill
+   ========================================================================== */
+.sound-pill {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 220, 141, 0.45);
+  background: rgba(48, 3, 12, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--gold-light);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 0 12px rgba(224, 178, 76, 0.12);
+  transition: transform 0.25s var(--ease-royal), border-color 0.25s, background 0.25s;
+}
+
+.sound-pill:hover {
+  transform: translateX(-50%) scale(1.04);
+  border-color: var(--gold-light);
+}
+
+.sound-pill.playing {
+  background: rgba(88, 8, 22, 0.88);
+  border-color: rgba(246, 220, 141, 0.72);
+}
+
+.sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.sound-bars span {
+  display: block;
+  width: 2.5px;
+  background: var(--gold-light);
+  border-radius: 2px;
+  height: 4px;
+  transition: height 0.2s;
+}
+
+.sound-pill.playing .sound-bars span:nth-child(1) {
+  animation: soundBar 0.75s ease-in-out infinite alternate;
+}
+.sound-pill.playing .sound-bars span:nth-child(2) {
+  animation: soundBar 0.55s ease-in-out 0.15s infinite alternate;
+}
+.sound-pill.playing .sound-bars span:nth-child(3) {
+  animation: soundBar 0.65s ease-in-out 0.3s infinite alternate;
+}
+
+@keyframes soundBar {
+  from { height: 3px; }
+  to { height: 12px; }
+}
+
+/* ==========================================================================
+   STAGE 1: OPENING CURTAINS + ROYAL RAJBARI ENTRANCE GATE
+   ========================================================================== */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: #2b0209;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.intro-overlay.finished {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* --- Rajbari Gate Backdrop Behind Curtains --- */
+.rajbari-gate-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #5e0919 0%, #2a0209 80%);
+  overflow: hidden;
+}
+
+.gate-scene-wrap {
+  position: relative;
+  width: min(100vw, 460px);
+  height: min(100vh, 860px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gate-architecture-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 100vh;
+  z-index: 2;
+}
+
+/* Glowing golden sanctuary light behind the double doors */
+.gate-golden-bloom {
+  position: absolute;
+  inset: 14% 20% 18% 20%;
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(
+    circle at 50% 52%,
+    #fffdf2 0%,
+    #ffdf8e 28%,
+    #f2a93b 58%,
+    rgba(196, 86, 22, 0) 80%
+  );
+  opacity: 0.45;
+  transform: scale(0.85);
+  transition: opacity 1.1s var(--ease-royal), transform 1.2s var(--ease-royal);
+  z-index: 1;
+}
+
+.intro-overlay.doors-open .gate-golden-bloom {
+  opacity: 1;
+  transform: scale(1.65);
+}
+
+/* 3D Swinging Double Doors */
+.gate-doors-container {
+  position: absolute;
+  top: 32.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 47%;
+  height: 41%;
+  perspective: 900px;
+  display: flex;
+  z-index: 3;
+  overflow: visible;
+}
+
+.gate-door {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  background: linear-gradient(180deg, #8b1025 0%, #630717 55%, #480310 100%);
+  border: 2.5px solid #e6ba58;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+  transition: transform 1.35s var(--ease-royal);
+  transform-style: preserve-3d;
+}
+
+.gate-door-left {
+  transform-origin: left center;
+  border-radius: 80px 0 0 0;
+  border-right-width: 1.5px;
+}
+
+.gate-door-right {
+  transform-origin: right center;
+  border-radius: 0 80px 0 0;
+  border-left-width: 1.5px;
+}
+
+.gate-door::before {
+  content: "";
+  position: absolute;
+  inset: 10px 8px;
+  border: 1.5px solid rgba(246, 220, 141, 0.55);
+  border-radius: inherit;
+}
+
+.gate-door::after {
+  content: "";
+  position: absolute;
+  inset: 22% 16% 18% 16%;
+  border: 1px solid rgba(246, 220, 141, 0.35);
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(246, 220, 141, 0.06) 0 14px,
+    transparent 14px 28px
+  );
+}
+
+.door-knocker {
+  position: absolute;
+  top: 52%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid #f6dc8d;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6), 0 0 10px rgba(246, 220, 141, 0.4);
+  z-index: 2;
+}
+
+.door-knocker::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4, #c98f24);
+}
+
+.gate-door-left .door-knocker { right: 10px; }
+.gate-door-right .door-knocker { left: 10px; }
+
+.intro-overlay.doors-open .gate-door-left {
+  transform: rotateY(-108deg);
+}
+
+.intro-overlay.doors-open .gate-door-right {
+  transform: rotateY(108deg);
+}
+
+/* Zoom flash into the palace as doors swing open */
+.intro-overlay.zoom-enter .gate-scene-wrap {
+  animation: enterPalaceZoom 0.95s var(--ease-royal) forwards;
+}
+
+@keyframes enterPalaceZoom {
+  0% { transform: scale(1); opacity: 1; }
+  70% { transform: scale(1.24); opacity: 0.95; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+/* --- 3D Pleated Red Velvet Curtains --- */
+.curtain-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.curtain-rod {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  z-index: 14;
+  background: linear-gradient(180deg, #9c6b17 0%, #fce599 35%, #d69e32 68%, #6d450a 100%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+  transition: transform 0.9s ease, opacity 0.9s ease;
+}
+
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  z-index: 12;
+  background-color: #7c081c;
+  /* Rich 3D velvet vertical drapery pleats */
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(38, 1, 7, 0.82) 0px,
+      rgba(138, 13, 36, 0.2) 16px,
+      rgba(218, 42, 74, 0.34) 30px,
+      rgba(122, 10, 29, 0.25) 44px,
+      rgba(32, 0, 6, 0.86) 62px
+    ),
+    radial-gradient(ellipse at 50% 42%, rgba(255, 80, 100, 0.22), transparent 65%);
+  box-shadow: inset 0 0 60px rgba(24, 0, 4, 0.72);
+  transition: transform 1.4s var(--ease-curtain);
+  will-change: transform;
+}
+
+.curtain-left {
+  left: 0;
+  border-right: 2px solid rgba(246, 220, 141, 0.4);
+}
+
+.curtain-right {
+  right: 0;
+  border-left: 2px solid rgba(246, 220, 141, 0.4);
+}
+
+/* Gold curtain rings row */
+.curtain-rings {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background-image: radial-gradient(
+    circle at 31px 9px,
+    transparent 4.5px,
+    #f6dc8d 5px,
+    #b88424 7.5px,
+    transparent 8px
+  );
+  background-size: 62px 18px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
+
+/* Golden braided hem + fringe along bottom of curtains */
+.curtain-fringe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  background:
+    linear-gradient(180deg, #b88424 0%, #fae295 25%, #c7902a 42%, transparent 44%),
+    repeating-linear-gradient(
+      90deg,
+      #f6dc8d 0px,
+      #d49b31 2.5px,
+      #590413 4.5px,
+      #590413 6px
+    );
+  box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.5);
+}
+
+.intro-overlay.curtains-open .curtain-left {
+  transform: translateX(-103%);
+}
+
+.intro-overlay.curtains-open .curtain-right {
+  transform: translateX(103%);
+}
+
+.intro-overlay.curtains-open .curtain-center-cta {
+  opacity: 0;
+  transform: scale(0.82);
+  pointer-events: none;
+}
+
+/* --- Center Alpona Seal & Tap Prompt --- */
+.curtain-center-cta {
+  position: relative;
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  transition: opacity 0.5s ease, transform 0.5s var(--ease-royal);
+}
+
+.alpona-seal-btn {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle, rgba(90, 5, 20, 0.92) 48%, rgba(45, 2, 10, 0.72) 100%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 2px rgba(246, 220, 141, 0.45),
+    0 0 36px rgba(246, 220, 141, 0.32),
+    0 12px 30px rgba(0, 0, 0, 0.6);
+  animation: sealPulse 2.6s ease-in-out infinite;
+}
+
+.alpona-seal-btn svg {
+  width: 96px;
+  height: 96px;
+}
+
+.alpona-outer-ring {
+  transform-origin: center;
+  animation: slowSpin 22s linear infinite;
+}
+
+@keyframes slowSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 2px rgba(246, 220, 141, 0.45), 0 0 28px rgba(246, 220, 141, 0.28), 0 12px 30px rgba(0, 0, 0, 0.6);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 6px rgba(246, 220, 141, 0.2), 0 0 46px rgba(246, 220, 141, 0.55), 0 14px 36px rgba(0, 0, 0, 0.65);
+  }
+}
+
+.curtain-tap-title {
+  margin-top: 20px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 4.5vw, 1.55rem);
+  color: var(--gold-pale);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 22px rgba(246, 220, 141, 0.35);
+}
+
+.curtain-tap-sub {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: rgba(255, 236, 190, 0.84);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+/* ==========================================================================
+   MAIN INVITATION STAGE (Mobile-First Royal Column)
+   ========================================================================== */
+.invitation-wrapper {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 12%, rgba(168, 20, 46, 0.38) 0%, transparent 45%),
+    linear-gradient(180deg, #550413 0%, #6d071b 32%, #590414 68%, #41020e 100%);
+  box-shadow:
+    0 0 80px rgba(0, 0, 0, 0.72),
+    inset 1px 0 0 rgba(246, 220, 141, 0.16),
+    inset -1px 0 0 rgba(246, 220, 141, 0.16);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s ease, transform 0.9s var(--ease-royal);
+}
+
+.invitation-wrapper.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Decorative royal chandeliers hanging at top corners of sections */
+.hanging-chandeliers {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 470px;
+  pointer-events: none;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+.chandelier-svg {
+  width: 58px;
+  height: auto;
+  transform-origin: top center;
+  filter: drop-shadow(0 4px 12px rgba(255, 206, 98, 0.45));
+  animation: chandelierSway 4.8s ease-in-out infinite alternate;
+}
+
+.chandelier-right {
+  animation-delay: -2.2s;
+}
+
+@keyframes chandelierSway {
+  from { transform: rotate(-2.2deg); }
+  to { transform: rotate(2.2deg); }
+}
+
+/* Persistent gold ornamental bottom corners inside the frame */
+.frame-corner-decor {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 470px;
+  pointer-events: none;
+  z-index: 18;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px 6px;
+  opacity: 0.78;
+}
+
+.frame-corner-decor svg {
+  width: 68px;
+  height: 68px;
+}
+
+/* ==========================================================================
+   COMMON SECTION STYLING & REVEAL ANIMATION
+   ========================================================================== */
+.section-block {
+  position: relative;
+  padding: 68px 20px 44px;
+  scroll-margin-top: 54px;
+  text-align: center;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease-royal), transform 0.85s var(--ease-royal);
+}
+
+.reveal-on-scroll.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-eyebrow {
+  font-size: 0.85rem;
+  color: rgba(246, 220, 141, 0.85);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 6vw, 2.05rem);
+  font-weight: 400;
+  background: linear-gradient(180deg, #fff6d6 0%, #f0c766 60%, #cf9529 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
+  line-height: 1.3;
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px auto 22px;
+  width: 190px;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(246, 220, 141, 0.75), transparent);
+}
+
+.gold-divider span {
+  color: var(--gold-light);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   SECTION 1: HERO — GRAND ILLUMINATED RAJBARI PALACE & INVITATION CARD
+   ========================================================================== */
+.hero-section {
+  padding: 0 0 36px;
+}
+
+.rajbari-skyline-wrap {
+  position: relative;
+  padding-top: 48px;
+  background: radial-gradient(circle at 50% 62%, rgba(255, 198, 102, 0.25) 0%, rgba(56, 2, 12, 0.92) 72%);
+  overflow: hidden;
+}
+
+.rajbari-skyline-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36px;
+  background: linear-gradient(180deg, transparent 0%, #550413 100%);
+  pointer-events: none;
+}
+
+.rajbari-palace-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.twinkle-star {
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+
+.twinkle-star:nth-child(2n) { animation-delay: 0.7s; }
+.twinkle-star:nth-child(3n) { animation-delay: 1.4s; }
+
+@keyframes twinkle {
+  from { opacity: 0.25; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+.hero-card {
+  position: relative;
+  margin: 12px 18px 0;
+  padding: 36px 22px 32px;
+  text-align: center;
+  border-radius: 140px 140px 24px 24px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(154, 18, 43, 0.78) 0%, rgba(78, 5, 18, 0.96) 76%);
+  border: 1.5px solid rgba(246, 220, 141, 0.62);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 6px rgba(72, 4, 16, 0.85),
+    inset 0 0 0 7px rgba(246, 220, 141, 0.32);
+}
+
+.hero-crest {
+  width: 54px;
+  height: 54px;
+  margin: -56px auto 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #7a091d 40%, #44030e 100%);
+  border: 1.5px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 18px rgba(246, 220, 141, 0.35);
+}
+
+.blessing-text {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+}
+
+.invite-top-line {
+  font-size: 0.82rem;
+  color: rgba(255, 240, 200, 0.78);
+  margin-bottom: 18px;
+}
+
+.couple-name {
+  font-family: var(--font-script);
+  font-size: clamp(2.15rem, 8.5vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.22;
+  background: linear-gradient(180deg, #fff8de 0%, #f7d478 52%, #d3962a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
+}
+
+.parentage-text {
+  font-size: 0.83rem;
+  color: rgba(255, 241, 212, 0.86);
+  margin-top: 4px;
+  max-width: 310px;
+  margin-inline: auto;
+}
+
+.couple-ampersand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px auto;
+  width: 150px;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--gold-light);
+}
+
+.couple-ampersand::before,
+.couple-ampersand::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(246, 220, 141, 0.65), transparent);
+}
+
+.invite-body-copy {
+  margin-top: 20px;
+  font-size: 0.88rem;
+  color: rgba(255, 244, 220, 0.88);
+  line-height: 1.7;
+}
+
+.shubho-bibaho-badge {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 220, 141, 0.6);
+  background: linear-gradient(180deg, rgba(224, 178, 76, 0.18), rgba(140, 12, 34, 0.45));
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--gold-pale);
+  letter-spacing: 0.03em;
+}
+
+.scroll-down-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 18px;
+  color: rgba(246, 220, 141, 0.72);
+  font-size: 0.76rem;
+  text-decoration: none;
+  animation: gentleBounce 2s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ==========================================================================
+   SECTION 2: INTERACTIVE SHUBHODRISHTI (শুভদৃষ্টি) ANIMATED MANDAP
+   ========================================================================== */
+.mandap-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 14px 12px 18px;
+  background: radial-gradient(circle at 50% 42%, #860d23 0%, #4b0310 92%);
+  border: 1.5px solid rgba(246, 220, 141, 0.55);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.48),
+    inset 0 0 28px rgba(255, 198, 90, 0.12);
+  overflow: hidden;
+}
+
+.shubhodrishti-stage {
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+}
+
+.shubhodrishti-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Gentle breathing animations for Groom & Bride */
+.groom-body-group {
+  transform-origin: 122px 280px;
+  animation: gentleSway 3.8s ease-in-out infinite alternate;
+}
+
+.bride-body-group {
+  transform-origin: 256px 280px;
+  animation: gentleSway 3.8s ease-in-out 0.5s infinite alternate;
+  cursor: pointer;
+}
+
+@keyframes gentleSway {
+  from { transform: translateY(0px) rotate(-0.6deg); }
+  to { transform: translateY(-2.5px) rotate(0.6deg); }
+}
+
+/* Subtle blinking */
+.char-eyes {
+  transform-origin: center;
+  animation: blinkAnim 4.5s infinite;
+}
+
+@keyframes blinkAnim {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+/* Interactive Paan Leaves (পান পাতা) Animation */
+.paan-leaf-left,
+.paan-leaf-right {
+  transition: transform 0.72s var(--ease-royal);
+}
+
+.paan-leaf-left {
+  transform-origin: 222px 212px;
+  transform: translate(0px, 0px) rotate(0deg);
+}
+
+.paan-leaf-right {
+  transform-origin: 288px 212px;
+  transform: translate(0px, 0px) rotate(0deg);
+}
+
+/* When Bride shyly covers face with Paan leaves! */
+.shubhodrishti-stage.paan-covered .paan-leaf-left {
+  transform: translate(24px, -34px) rotate(28deg) scale(1.12);
+}
+
+.shubhodrishti-stage.paan-covered .paan-leaf-right {
+  transform: translate(-24px, -34px) rotate(-28deg) scale(1.12);
+}
+
+.bride-blush {
+  transition: opacity 0.5s ease;
+  opacity: 0.45;
+}
+
+.shubhodrishti-stage.paan-covered .bride-blush {
+  opacity: 0.92;
+}
+
+/* Tap ripple ring over bride */
+.bride-tap-ring {
+  position: absolute;
+  right: 22%;
+  top: 44%;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 232, 160, 0.75);
+  pointer-events: none;
+  animation: ringPulse 2.2s ease-out infinite;
+}
+
+.shubhodrishti-stage.interacted .bride-tap-ring {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes ringPulse {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Floating hearts burst container */
+.hearts-burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 18px;
+  animation: floatHeartUp 1.5s var(--ease-royal) forwards;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes floatHeartUp {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.5); }
+  20% { opacity: 1; transform: translate(-50%, -18px) scale(1.15); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--drift, 0px)), -120px) scale(0.85); }
+}
+
+.shubhodrishti-footer {
+  margin-top: 14px;
+}
+
+.shubhodrishti-names {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--gold-light);
+}
+
+.shubhodrishti-caption {
+  font-size: 0.82rem;
+  color: rgba(255, 240, 206, 0.82);
+  margin-top: 3px;
+}
+
+.tap-bride-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 220, 141, 0.5);
+  background: rgba(54, 3, 13, 0.7);
+  color: var(--gold-light);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.2s;
+}
+
+.tap-bride-pill:hover {
+  background: rgba(128, 12, 34, 0.85);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   SECTION 3: INTERACTIVE UNROLLING SCROLL — WEDDING DATE & COUNTDOWN
+   ========================================================================== */
+.scroll-container {
+  position: relative;
+  max-width: 350px;
+  margin: 20px auto 0;
+  cursor: pointer;
+}
+
+.scroll-rod {
+  position: relative;
+  height: 22px;
+  width: 100%;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff2c2 0%, #e4b448 38%, #a67119 78%, #6d460a 100%);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55);
+  z-index: 3;
+}
+
+.scroll-rod::before,
+.scroll-rod::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 30px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fff5cf 0%, #d49d31 45%, #7e520e 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.scroll-rod::before { left: -9px; }
+.scroll-rod::after { right: -9px; }
+
+.scroll-parchment {
+  position: relative;
+  width: 90%;
+  margin: -6px auto;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, #fffdf8 0%, #f6e7cb 100%);
+  color: var(--ink-crimson);
+  box-shadow:
+    inset 0 12px 20px -10px rgba(90, 42, 10, 0.32),
+    inset 0 -12px 20px -10px rgba(90, 42, 10, 0.32),
+    0 14px 36px rgba(0, 0, 0, 0.48);
+  transition: max-height 1.15s var(--ease-royal), opacity 0.65s ease, padding 0.9s var(--ease-royal);
+  padding: 0 18px;
+}
+
+.scroll-container.unrolled .scroll-parchment {
+  max-height: 540px;
+  opacity: 1;
+  padding: 28px 18px 26px;
+}
+
+.scroll-inner-border {
+  border: 1.5px solid rgba(154, 24, 42, 0.38);
+  outline: 1px solid rgba(202, 146, 44, 0.5);
+  outline-offset: -5px;
+  padding: 20px 14px;
+  border-radius: 6px;
+  position: relative;
+}
+
+.scroll-ganesha-svg {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 6px;
+  display: block;
+}
+
+.scroll-blessing {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  color: #9e2230;
+}
+
+.scroll-day {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: #5b101b;
+}
+
+.scroll-big-date {
+  font-family: var(--font-heading);
+  font-size: 4.1rem;
+  line-height: 1.05;
+  color: #8b0c22;
+  text-shadow: 0 2px 0 rgba(212, 158, 52, 0.35);
+  margin: 4px 0;
+}
+
+.scroll-month-year {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: #6b0c1c;
+  letter-spacing: 0.03em;
+}
+
+.scroll-divider-line {
+  width: 72%;
+  height: 1px;
+  margin: 14px auto;
+  background: linear-gradient(90deg, transparent, rgba(154, 24, 42, 0.45), transparent);
+}
+
+.scroll-lagna {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #55101a;
+}
+
+.scroll-venue-short {
+  font-size: 0.8rem;
+  color: #7c3b29;
+  margin-top: 3px;
+}
+
+/* Swinging Crimson Silk Tassel */
+.scroll-tassel-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -2px;
+}
+
+.scroll-tassel {
+  width: 26px;
+  height: 64px;
+  transform-origin: top center;
+  animation: tasselSwing 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes tasselSwing {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+
+.scroll-hint {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--gold-light);
+  transition: opacity 0.4s ease;
+}
+
+.scroll-container.unrolled .scroll-hint {
+  opacity: 0;
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Live Bengali Countdown */
+.countdown-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 26px auto 18px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(45, 2, 10, 0.56);
+  border: 1px solid rgba(246, 220, 141, 0.32);
+  max-width: 360px;
+}
+
+.cd-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 58px;
+}
+
+.cd-value {
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
+  line-height: 1.15;
+  color: var(--gold-pale);
+}
+
+.cd-label {
+  font-size: 0.72rem;
+  color: rgba(246, 220, 141, 0.78);
+}
+
+.cd-sep {
+  color: rgba(246, 220, 141, 0.45);
+  font-weight: 600;
+}
+
+/* Primary & Secondary Gold Buttons */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(180deg, #fae297 0%, #e0ae42 62%, #bd8622 100%);
+  color: #460410;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  transition: transform 0.25s var(--ease-royal), box-shadow 0.25s;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(246, 220, 141, 0.35);
+}
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(246, 220, 141, 0.65);
+  background: rgba(54, 4, 14, 0.65);
+  color: var(--gold-pale);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s var(--ease-royal);
+}
+
+.btn-outline-gold:hover {
+  background: rgba(128, 12, 34, 0.85);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SECTION 4: 3D CAROUSEL — WEDDING EVENTS SCHEDULE (বিবাহ অনুষ্ঠানসূচি)
+   ========================================================================== */
+.carousel-stage {
+  position: relative;
+  height: 410px;
+  margin: 12px -12px 10px;
+  perspective: 1100px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.event-card {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 288px;
+  margin-left: -144px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #5d0617 0%, #3d030e 100%);
+  border: 1.5px solid rgba(246, 220, 141, 0.62);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58);
+  transition: transform 0.55s var(--ease-royal), opacity 0.55s ease, filter 0.55s ease;
+  user-select: none;
+  cursor: pointer;
+}
+
+.event-card.pos-center {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  z-index: 5;
+  filter: brightness(1);
+}
+
+.event-card.pos-left {
+  transform: translateX(-76%) scale(0.84) rotateY(14deg);
+  opacity: 0.55;
+  z-index: 3;
+  filter: brightness(0.72);
+}
+
+.event-card.pos-right {
+  transform: translateX(76%) scale(0.84) rotateY(-14deg);
+  opacity: 0.55;
+  z-index: 3;
+  filter: brightness(0.72);
+}
+
+.event-card.pos-hidden-left {
+  transform: translateX(-135%) scale(0.72);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.event-card.pos-hidden-right {
+  transform: translateX(135%) scale(0.72);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.event-art-banner {
+  position: relative;
+  height: 152px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-art-banner.theme-holud {
+  background: linear-gradient(180deg, #ffda73 0%, #f59e2d 68%, #9b2a14 100%);
+}
+
+.event-art-banner.theme-mehendi {
+  background: linear-gradient(180deg, #1b6d4c 0%, #104933 65%, #3d030e 100%);
+}
+
+.event-art-banner.theme-sangeet {
+  background: linear-gradient(180deg, #1d154d 0%, #5c1b6c 58%, #8f1d4c 100%);
+}
+
+.event-art-banner.theme-biye {
+  background: linear-gradient(180deg, #a6132d 0%, #6f081b 65%, #3d030e 100%);
+}
+
+.event-art-banner.theme-boubhat {
+  background: linear-gradient(180deg, #750a20 0%, #4b0413 70%, #2a020a 100%);
+}
+
+.event-art-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.event-icon-medallion {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin: -24px auto 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #4e0412 45%, #2b0109 100%);
+  border: 2px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+  z-index: 3;
+}
+
+.event-card-body {
+  padding: 2px 18px 20px;
+}
+
+.event-title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--gold-pale);
+}
+
+.event-subtitle {
+  font-size: 0.78rem;
+  color: rgba(255, 234, 190, 0.78);
+  margin-bottom: 12px;
+}
+
+.event-meta-list {
+  list-style: none;
+  text-align: left;
+  font-size: 0.82rem;
+  color: #ffefd0;
+  border-top: 1px solid rgba(246, 220, 141, 0.22);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.event-meta-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.event-meta-key {
+  color: rgba(246, 220, 141, 0.76);
+  flex-shrink: 0;
+}
+
+.event-meta-val {
+  text-align: right;
+  font-weight: 500;
+}
+
+.dress-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 240, 200, 0.1);
+  border: 1px solid rgba(246, 220, 141, 0.32);
+  font-size: 0.78rem;
+  color: var(--gold-pale);
+}
+
+.dress-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  flex-shrink: 0;
+}
+
+/* Carousel Controls */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.carousel-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(246, 220, 141, 0.6);
+  background: rgba(54, 4, 14, 0.78);
+  color: var(--gold-light);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s, transform 0.2s;
+}
+
+.carousel-nav-btn:hover {
+  background: rgba(145, 16, 40, 0.9);
+  transform: scale(1.08);
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(246, 220, 141, 0.3);
+  cursor: pointer;
+  transition: width 0.3s var(--ease-royal), background 0.3s;
+}
+
+.carousel-dot.active {
+  width: 22px;
+  background: var(--gold-light);
+}
+
+/* ==========================================================================
+   SECTION 5: OUR STORY — ARCHED PHOTO GALLERY (আমাদের গল্প)
+   ========================================================================== */
+.story-stage {
+  position: relative;
+  height: 375px;
+  margin: 14px -12px 6px;
+  perspective: 1000px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.story-slide {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 256px;
+  margin-left: -128px;
+  transition: transform 0.58s var(--ease-royal), opacity 0.58s ease, filter 0.58s ease;
+  cursor: pointer;
+}
+
+.story-slide.pos-center {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  z-index: 5;
+  filter: brightness(1);
+}
+
+.story-slide.pos-left {
+  transform: translateX(-78%) scale(0.82);
+  opacity: 0.48;
+  z-index: 3;
+  filter: brightness(0.62) blur(0.6px);
+}
+
+.story-slide.pos-right {
+  transform: translateX(78%) scale(0.82);
+  opacity: 0.48;
+  z-index: 3;
+  filter: brightness(0.62) blur(0.6px);
+}
+
+.story-slide.pos-hidden-left {
+  transform: translateX(-140%) scale(0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.story-slide.pos-hidden-right {
+  transform: translateX(140%) scale(0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.royal-arch-frame {
+  position: relative;
+  width: 256px;
+  height: 332px;
+  padding: 8px;
+  border-radius: 130px 130px 18px 18px;
+  background: linear-gradient(160deg, #fae295 0%, #c68d28 50%, #f4d177 100%);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.6),
+    0 0 28px rgba(246, 220, 141, 0.22);
+}
+
+.royal-arch-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 122px 122px 12px 12px;
+  overflow: hidden;
+  background: #3a030d;
+  border: 2px solid #590515;
+}
+
+.royal-arch-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.royal-arch-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 22px rgba(45, 2, 10, 0.5);
+}
+
+.story-caption-bar {
+  min-height: 28px;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  color: var(--gold-pale);
+  transition: opacity 0.3s ease;
+}
+
+/* ==========================================================================
+   SECTION 6: RECEPTION HIGHLIGHT CARD (বৌভাত ও প্রীতিভোজ)
+   ========================================================================== */
+.reception-card {
+  position: relative;
+  padding: 18px 22px 28px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 18%, rgba(145, 16, 40, 0.72) 0%, rgba(56, 3, 13, 0.96) 76%);
+  border: 1.5px solid rgba(246, 220, 141, 0.58);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 6px rgba(64, 4, 15, 0.8),
+    inset 0 0 0 7px rgba(246, 220, 141, 0.25);
+}
+
+.reception-chandelier {
+  width: 144px;
+  height: auto;
+  margin: -18px auto 6px;
+  display: block;
+  filter: drop-shadow(0 8px 18px rgba(255, 206, 98, 0.45));
+  animation: chandelierSway 5.5s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+.reception-details {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--gold-pale);
+}
+
+.reception-date {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+   SECTION 7: ILLUSTRATED VENUE MAP & DIRECTIONS (বিবাহস্থল ও পথনির্দেশ)
+   ========================================================================== */
+.map-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(246, 220, 141, 0.65);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.54);
+  background: #f5dfce;
+}
+
+.illustrated-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-route-path {
+  stroke-dasharray: 9 7;
+  stroke-dashoffset: 380;
+  transition: stroke-dashoffset 2.4s var(--ease-royal);
+}
+
+.map-card.in-view .map-route-path,
+.section-block.in-view .map-route-path {
+  stroke-dashoffset: 0;
+}
+
+.venue-pin-pulse {
+  transform-origin: 294px 104px;
+  animation: mapPinPulse 2.2s ease-out infinite;
+}
+
+@keyframes mapPinPulse {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.venue-title {
+  margin-top: 20px;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  color: var(--gold-pale);
+}
+
+.venue-address {
+  font-size: 0.9rem;
+  color: rgba(255, 240, 210, 0.85);
+  margin-top: 4px;
+}
+
+.venue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* ==========================================================================
+   SECTION 8: CLOSING FOOTER & RAJBARI SILHOUETTE
+   ========================================================================== */
+.closing-section {
+  padding: 36px 22px 0;
+  text-align: center;
+}
+
+.closing-message {
+  font-size: 0.92rem;
+  color: rgba(255, 242, 214, 0.88);
+  max-width: 330px;
+  margin: 0 auto 14px;
+  line-height: 1.7;
+}
+
+.closing-with-love {
+  font-size: 0.82rem;
+  color: rgba(246, 220, 141, 0.78);
+}
+
+.closing-families {
+  font-family: var(--font-script);
+  font-size: 1.85rem;
+  color: var(--gold-light);
+  margin-top: 2px;
+}
+
+.replay-curtain-btn {
+  margin-top: 16px;
+  background: transparent;
+  border: 1px dashed rgba(246, 220, 141, 0.42);
+  color: rgba(246, 220, 141, 0.8);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.replay-curtain-btn:hover {
+  border-color: var(--gold-light);
+  color: var(--gold-pale);
+}
+
+.footer-silhouette-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 24px;
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION
+   ========================================================================== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 90;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(44, 3, 11, 0.94);
+  border: 1px solid var(--gold-light);
+  color: var(--gold-pale);
+  font-size: 0.86rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-royal);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE REFINEMENTS (Desktop & Small Mobile)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .invitation-wrapper {
+    margin: 0 auto;
+  }
+
+  .curtain-panel {
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(34, 1, 6, 0.84) 0px,
+        rgba(140, 14, 38, 0.22) 22px,
+        rgba(222, 46, 78, 0.34) 40px,
+        rgba(122, 10, 29, 0.26) 58px,
+        rgba(30, 0, 5, 0.86) 80px
+      ),
+      radial-gradient(ellipse at 50% 42%, rgba(255, 80, 100, 0.22), transparent 65%);
+  }
+}
+
+@media (max-width: 360px) {
+  .event-card {
+    width: 260px;
+    margin-left: -130px;
+  }
+  .story-slide,
+  .royal-arch-frame {
+    width: 232px;
+  }
+  .story-slide {
+    margin-left: -116px;
+  }
+  .cd-item {
+    min-width: 48px;
+  }
+}
